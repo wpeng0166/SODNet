@@ -19,6 +19,8 @@ pip install -r requirements.txt
 
 ## Dataset Preparation
 
+Download: [SECOND-CD](https://drive.google.com/file/d/1VtbILKRXAq2drwOumYBQ27q0S6f81JLT/view?usp=sharing) | [JLYH-CD](https://drive.google.com/file/d/16JtPmf1orEQBH47Q7sa_Q0wxTFeua90f/view?usp=sharing) | [CropSCD](https://drive.google.com/file/d/1B4lJXDbhiSkuQ9cb-3JkK2YkkAXGkwWS/view?usp=sharing)
+
 Place `SECOND`, `JLYHCD`, and `CropSCD` under the same data directory. Each dataset follows this layout:
 
 ```text
