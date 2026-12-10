@@ -20,12 +20,6 @@ class DualCrossAttention(nn.Module):
         self.proj2 = nn.Linear(dim_head * heads, dim, bias=True)
 
     def forward(self, x1, x2, x3):
-        """
-        x1: [b, c, h, w] -> 待增强特征1 (例如 T1 特征)
-        x2: [b, c, h, w] -> 待增强特征2 (例如 T2 特征)
-        x3: [b, c, h, w] -> 引导特征 (例如 T1和T2的融合特征或差异特征)
-        返回: x1_enh, x2_enh，形状均为 [b, c, h, w]
-        """
         x1 = x1.permute(0, 2, 3, 1)
         x2 = x2.permute(0, 2, 3, 1)
         x3 = x3.permute(0, 2, 3, 1)

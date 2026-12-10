@@ -1,6 +1,3 @@
-"""
-https://github.com/clcarwin/focal_loss_pytorch/blob/master/focalloss.py
-"""
 import torch
 import torch.nn.functional as F
 import torch.utils.data

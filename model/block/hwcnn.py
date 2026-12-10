@@ -37,14 +37,6 @@ class Dilated_SMSA(nn.Module):
         return (x_h_attn, x_w_attn)
 
 class OrthogonalFormer(nn.Module):
-    """
-    🌟 终极创新模块: OrthogonalFormer (正交 Transformer)
-    包含: 
-    1. Pre-Norm 特征防爆机制
-    2. 正交跨轴互补注入 (Orthogonal Cross-Axial Injection)
-    3. DWConv 抗十字网格伪影投影 (Anti-Artifact Mix-FFN)
-    4. 纯净 Identity 残差底座
-    """
 
     def __init__(self, dim, heads=8, bias=False):
         super().__init__()
@@ -83,7 +75,6 @@ class OrthogonalFormer(nn.Module):
         return out_final
 
     def forward(self, x):
-        """ 输入输出无损维持 [B, C, H, W] """
         x_h_attn, x_w_attn = self.spatial_gating(x)
         x_norm = self.norm(x)
         qkv = self.qkv_dwconv(self.qkv(x_norm))

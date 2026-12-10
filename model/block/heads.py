@@ -1,6 +1,3 @@
-"""
-https://github.com/swz30/MIRNet
-"""
 import torch.nn as nn
 
 class GatedResidualUp(nn.Module):

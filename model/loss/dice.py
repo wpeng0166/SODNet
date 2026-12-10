@@ -11,10 +11,6 @@ class MultiClassDiceLoss(nn.Module):
         self.smooth = smooth
 
     def forward(self, input, target):
-        """
-        input: Tensor of shape (B, C, H, W) - probabilities or logits (after softmax)
-        target: Tensor of shape (B, H, W) - class indices
-        """
         if input.size(1) == 1:
             input = input.squeeze(1)
             target = target.float()

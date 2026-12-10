@@ -1,11 +1,6 @@
-"""
-Copied and modified from
-https://github.com/justchenhao/BIT_CD
-"""
 import numpy as np
 
 class AverageMeter(object):
-    """Computes and stores the average and current value"""
 
     def __init__(self):
         self.initialized = False
@@ -47,7 +42,6 @@ class AverageMeter(object):
         self.initialized = False
 
 class ConfuseMatrixMeter(AverageMeter):
-    """Computes and stores the average and current value"""
 
     def __init__(self, n_class):
         super(ConfuseMatrixMeter, self).__init__()
@@ -102,13 +96,6 @@ def cm2score(confusion_matrix):
 def get_confuse_matrix(num_classes, label_gts, label_preds):
 
     def __fast_hist(label_gt, label_pred):
-        """
-        Collect values for Confusion Matrix
-        For reference, please see: https://en.wikipedia.org/wiki/Confusion_matrix
-        :param label_gt: <np.array> ground-truth
-        :param label_pred: <np.array> prediction
-        :return: <np.ndarray> values for confusion matrix
-        """
         mask = (label_gt >= 0) & (label_gt < num_classes)
         hist = np.bincount(num_classes * label_gt[mask].astype(int) + label_pred[mask], minlength=num_classes ** 2).reshape(num_classes, num_classes)
         return hist
